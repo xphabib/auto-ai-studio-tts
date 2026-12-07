@@ -9,7 +9,7 @@ Cartoon script theke Google AI Studio (Gemini TTS) diye line-by-line voice gener
 4. Toolbar-er extension icon chaple dan pashe panel khulbe.
 
 ## Chalano
-Script paste korun (ba `.txt` file din) ar **Generate & Download** chapun.
+Script paste korun (ba `.txt` file din). Ekta ekta kore chalate dialog-er pasher **▶ Run**, ar shob eksathe chalate **Shob Generate & Download** chapun.
 File save hobe `Downloads/<title>/001_Mina.wav`, `002_Dadu.wav` ... ei vabe.
 
 - Cholar somoy side panel ar AI Studio tab khola rakhun.

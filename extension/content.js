@@ -12,11 +12,12 @@
     styleText: 'textarea.daikon-custom-style-textarea',
     backdrop: '.cdk-overlay-backdrop',
     run: 'ms-run-button button',
-    audio: 'audio[src^="data:audio"]',
+    download: 'button[aria-label="Download"]',
   };
 
-  const MIN_AUDIO_CHARS = 20000; // faka/adha placeholder 700-2700 char; 1 sec audio ~64000
-  const STABLE_MS = 4000;
+  const AFTER_RUN_MS = 2000; // Run button thamar koto pore download
+  const PROTOCOL = 2; // side panel er sathe milte hobe
+
   const $ = (s) => document.querySelector(s);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   let cancelled = false;
@@ -38,6 +39,23 @@
     Object.getOwnPropertyDescriptor(proto.prototype, 'value').set.call(el, value);
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function isIdle() {
+    const b = $(SEL.run);
+    return !!b && !b.disabled && b.getAttribute('aria-disabled') !== 'true'
+      && /Run/.test(b.innerText) && !/Stop/.test(b.innerText);
+  }
+
+  const alerts = () => [...document.querySelectorAll('.mat-mdc-snack-bar-label, ms-toast, [role="alert"]')];
+
+  // Run chapar age je error popup chilo, seta dhora hobe na.
+  function checkError(old) {
+    const error = alerts()
+      .filter((e) => !old.has(e))
+      .map((e) => e.innerText.replace(/\s+/g, ' ').trim())
+      .find((t) => /quota|rate limit|failed|error|permission/i.test(t));
+    if (error) throw new Error(`AI Studio: ${error}`);
   }
 
   async function ensureEditor() {
@@ -92,40 +110,26 @@
     setValue($(SEL.text), text);
     await sleep(500);
 
-    const old = new Set([...document.querySelectorAll(SEL.audio)].map((a) => a.src));
-    const run = await waitFor(() => {
-      const b = $(SEL.run);
-      return b && !b.disabled && b.getAttribute('aria-disabled') !== 'true' && /Run/.test(b.innerText) && b;
-    }, 'Run button');
+    const run = await waitFor(() => isIdle() && $(SEL.run), 'Run button');
+    const old = new Set(alerts());
     run.click();
 
-    // Shurute AI Studio ekta faka WAV boshay, ar audio boro hote thakte pare.
-    // Tai Run button idle ar audio STABLE_MS dhore na bodlano porjonto opekkha.
-    let last = '';
-    let since = 0;
-    return waitFor(() => {
-      const error = [...document.querySelectorAll('.mat-mdc-snack-bar-label, ms-toast, [role="alert"]')]
-        .map((e) => e.innerText.trim())
-        .find((t) => /quota|rate limit|failed|error|permission/i.test(t));
-      if (error) throw new Error(`AI Studio: ${error}`);
-      const src = [...document.querySelectorAll(SEL.audio)]
-        .map((a) => a.src)
-        .find((s) => !old.has(s) && s.length > MIN_AUDIO_CHARS);
-      if (!src || src !== last || !/Run/.test($(SEL.run)?.innerText)) {
-        last = src;
-        since = Date.now();
-        return null;
-      }
-      return Date.now() - since >= STABLE_MS && src;
-    }, 'audio (quota shesh kina dekhun)', 180000);
+    // Button ghurte shuru korle "Stop" dekhay; ghora thamle generation shesh.
+    await waitFor(() => { checkError(old); return /Stop/.test($(SEL.run)?.innerText); }, 'generation shuru howa', 20000);
+    await waitFor(() => { checkError(old); return isIdle(); }, 'generation shesh howa (quota dekhun)', 180000);
+
+    await sleep(AFTER_RUN_MS);
+    checkError(old);
+    // AI Studio-r nijer download; background.js file-er naam bodle dey.
+    (await waitFor(() => $(SEL.download), 'Download button')).click();
   }
 
   chrome.runtime.onMessage.addListener((msg, sender, reply) => {
-    if (msg.type === 'ping') { reply({ ok: true }); return; }
+    if (msg.type === 'ping') { reply({ ok: true, protocol: PROTOCOL }); return; }
     if (msg.type === 'cancel') { cancelled = true; reply({ ok: true }); return; }
     if (msg.type !== 'generate') return;
     generate(msg.line)
-      .then((audio) => reply({ ok: true, audio }))
+      .then(() => reply({ ok: true }))
       .catch((e) => reply({ ok: false, error: e.message }));
     return true; // reply pore ashbe
   });

@@ -6,9 +6,9 @@ Mina = Zephyr | cheerful curious little girl, playful
 Dadu = Algenib | very old grandfather, slow, gentle, raspy
 
 @script
-Golpokar: এক ছিল ছোট্ট গ্রাম। সেই গ্রামে থাকত মিনা আর তার দাদু।
-Mina (excited): <gasps> দাদু, দেখো! গাছে একটা সোনার আম!
-Dadu (surprised): <chuckles> আরে তাই তো! এমন আম তো আমি জীবনেও দেখিনি।
-Mina (whispering): আমরা কি এটা পেড়ে নেব?
-Dadu: না দিদিভাই। <short pause> যা সবাইকে আনন্দ দেয়, তা গাছেই থাকুক।
-Golpokar: সেদিন থেকে পুরো গ্রাম সেই সোনার আম দেখতে আসত।
+Golpokar (warm and inviting): <soft breath> এক ছিল ছোট্ট গ্রাম <short pause> সেই গ্রামে থাকত মিনা আর তার দাদু
+Mina (breathless with wonder): <gasps> দাদু দেখো <short pause> গাছে একটা সোনার আম
+Dadu (amazed and amused): <chuckles> আরে তাই তো <short pause> এমন আম তো আমি জীবনেও দেখিনি
+Mina (secretive eager whisper): <whispers> আমরা কি এটা পেড়ে নেব <giggles>
+Dadu (gentle and wise): <sighs> না দিদিভাই <short pause> যা সবাইকে আনন্দ দেয় তা গাছেই থাকুক
+Golpokar (content closing tone): <soft breath> সেদিন থেকে পুরো গ্রাম সেই সোনার আম দেখতে আসত

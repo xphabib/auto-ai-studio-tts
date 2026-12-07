@@ -14,13 +14,14 @@
     #status { white-space: pre-wrap; }
     ol { padding-left: 24px; }
     li { margin-bottom: 4px; }
+    li button.one { padding: 2px 8px; font-size: 11px; }
     li.run { font-weight: 600; }
     li.done::after { content: " ✅"; }
     li.fail::after { content: " ❌"; }
   </style>
 </head>
 <body>
-  <h1>Cartoon Voice Studio</h1>
+  <h1>Cartoon Voice Studio <small>v1.4</small></h1>
   <textarea id="script" placeholder="# title: Amar Golpo
 @cast
 Mina = Zephyr | cheerful little girl
@@ -34,7 +35,7 @@ Mina (excited): দাদু, দেখো!"></textarea>
     <label>Bironi (sec) <input type="number" id="delay" min="0" value="8"></label>
   </div>
   <div class="row">
-    <button id="start">Generate &amp; Download</button>
+    <button id="start">Shob Generate &amp; Download</button>
     <button id="stop" disabled>Stop</button>
   </div>
   <div id="status"></div>

@@ -1,0 +1,19 @@
+# title: Jadur Aam Grouped
+
+@cast
+Golpokar = Charon | warm Bangla storyteller, calm and clear
+Mina = Zephyr | cheerful curious little girl, playful
+Dadu = Algenib | very old grandfather, slow, gentle, raspy
+
+# Golpo r kromo (video edit er somoy), file er vitore part gulo <long pause> diye alada
+# 1 = 001_Golpokar.wav part 1
+# 2 = 002_Mina.wav part 1
+# 3 = 003_Dadu.wav part 1
+# 4 = 002_Mina.wav part 2
+# 5 = 003_Dadu.wav part 2
+# 6 = 001_Golpokar.wav part 2
+
+@script
+Golpokar (natural storytelling with the feeling changing at each part): <soft breath> এক ছিল ছোট্ট গ্রাম <short pause> সেই গ্রামে থাকত মিনা আর তার দাদু <long pause> <soft breath> সেদিন থেকে পুরো গ্রাম সেই সোনার আম দেখতে আসত
+Mina (natural storytelling with the feeling changing at each part): <gasps> দাদু দেখো <short pause> গাছে একটা সোনার আম <long pause> <whispers> আমরা কি এটা পেড়ে নেব <giggles>
+Dadu (natural storytelling with the feeling changing at each part): <chuckles> আরে তাই তো <short pause> এমন আম তো আমি জীবনেও দেখিনি <long pause> <sighs> না দিদিভাই <short pause> যা সবাইকে আনন্দ দেয় তা গাছেই থাকুক
