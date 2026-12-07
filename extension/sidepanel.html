@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <title>Cartoon Voice Studio</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 13px system-ui, sans-serif; margin: 12px; }
+    h1 { font-size: 15px; margin: 0 0 8px; }
+    textarea { width: 100%; height: 260px; box-sizing: border-box; font: 12px ui-monospace, monospace; padding: 8px; }
+    .row { display: flex; gap: 8px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+    input[type=number] { width: 60px; }
+    button { padding: 6px 14px; cursor: pointer; }
+    #status { white-space: pre-wrap; }
+    ol { padding-left: 24px; }
+    li { margin-bottom: 4px; }
+    li.run { font-weight: 600; }
+    li.done::after { content: " ✅"; }
+    li.fail::after { content: " ❌"; }
+  </style>
+</head>
+<body>
+  <h1>Cartoon Voice Studio</h1>
+  <textarea id="script" placeholder="# title: Amar Golpo
+@cast
+Mina = Zephyr | cheerful little girl
+@script
+Mina (excited): দাদু, দেখো!"></textarea>
+  <div class="row">
+    <input type="file" id="file" accept=".txt,.md">
+  </div>
+  <div class="row">
+    <label>Shuru line # <input type="number" id="from" min="1" value="1"></label>
+    <label>Bironi (sec) <input type="number" id="delay" min="0" value="8"></label>
+  </div>
+  <div class="row">
+    <button id="start">Generate &amp; Download</button>
+    <button id="stop" disabled>Stop</button>
+  </div>
+  <div id="status"></div>
+  <ol id="list"></ol>
+  <script src="parser.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

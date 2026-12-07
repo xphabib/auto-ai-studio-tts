@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Screenshots (account email dekha jay)
+Screenshot*.png
+
+# Build output
+*.zip
+
+# Local settings / secrets
+.claude/settings.local.json
+.env
+.env.*
+
+# Editor / tooling
+node_modules/
+.vscode/
+.idea/
+*.log
+
+# Generate kora audio
+*.wav
